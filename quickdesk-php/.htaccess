@@ -1,0 +1,8 @@
+# Only used when the project folder itself is inside the web root (e.g. XAMPP htdocs).
+# Prefer pointing the document root at public/ in production.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(config|database|scripts|storage|includes)/ - [F,L]
+<FilesMatch "^(\.env.*|.*\.(sql|md|log))$">
+  Require all denied
+</FilesMatch>
